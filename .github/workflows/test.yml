@@ -1,0 +1,19 @@
+name: Automated tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm --prefix app ci --ignore-scripts --no-audit --no-fund
+      - run: node --test tests/*.test.mjs
+      - run: bash -n install.command && bash -n update.command && bash -n start.command

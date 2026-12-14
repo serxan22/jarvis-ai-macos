@@ -1,0 +1,13 @@
+{
+  "name": "jarvis-ai",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "main": "main.mjs",
+  "dependencies": {
+    "@huggingface/transformers": "3.8.1",
+    "pdfjs-dist": "6.5.438",
+    "yauzl": "3.2.0",
+    "yazl": "3.3.1"
+  }
+}
